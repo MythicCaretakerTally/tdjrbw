@@ -1,0 +1,13 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+GET
+/api/v4/spot/currencies/BTC
+false
+{
+"currency": "GT",
+"delisted": false,
+"withdraw_disabled": false,
+"withdraw_delayed": false,
+"deposit_disabled": false,
+"trade_disabled": false,
+"chain": "GT"
+}

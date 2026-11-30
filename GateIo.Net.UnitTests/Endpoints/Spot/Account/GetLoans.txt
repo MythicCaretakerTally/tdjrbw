@@ -1,0 +1,14 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+GET
+/api/v4/unified/loans
+true
+[
+  {
+    "currency": "USDT",
+    "currency_pair": "GT_USDT",
+    "amount": "1",
+    "type": "margin",
+    "change_time": 1673247054000,
+    "create_time": 1673247054000
+  }
+]

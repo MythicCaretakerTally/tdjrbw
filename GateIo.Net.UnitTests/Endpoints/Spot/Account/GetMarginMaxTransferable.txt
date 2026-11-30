@@ -1,0 +1,9 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+GET
+/api/v4/margin/transferable
+true
+{
+  "currency": "ETH",
+  "currency_pair": "ETH_USDT",
+  "amount": "10000"
+}

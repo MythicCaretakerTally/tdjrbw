@@ -1,0 +1,13 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+GET
+/api/v4/futures/usdt/premium_index
+false
+[
+  {
+    "t": 1539852480,
+    "c": "0",
+    "h": "0.00023",
+    "l": "0",
+    "o": "0"
+  }
+]

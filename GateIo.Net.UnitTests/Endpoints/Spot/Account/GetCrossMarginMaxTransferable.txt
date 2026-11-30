@@ -1,0 +1,8 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+GET
+/api/v4/margin/cross/transferable
+true
+{
+  "currency": "ETH",
+  "amount": "10000"
+}

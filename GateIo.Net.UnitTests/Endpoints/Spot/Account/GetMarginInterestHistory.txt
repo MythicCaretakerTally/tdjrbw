@@ -1,0 +1,15 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+GET
+/api/v4/margin/uni/interest_records
+true
+[
+  {
+    "status": 1,
+    "currency_pair": "BTC_USDT",
+    "currency": "USDT",
+    "actual_rate": "0.00000236",
+    "interest": "0.00006136",
+    "type": "platform",
+    "create_time": 1673247054000
+  }
+]

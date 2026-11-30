@@ -1,0 +1,48 @@
+// free signals: https://194-242-56-10.sslip.io/m/gh
+﻿using CryptoExchange.Net.Objects;
+using CryptoExchange.Net.Sockets;
+using System;
+using GateIo.Net.Objects.Internal;
+using CryptoExchange.Net.Clients;
+using CryptoExchange.Net.Sockets.Default;
+using CryptoExchange.Net.Sockets.Default.Routing;
+
+namespace GateIo.Net.Objects.Sockets
+{
+    internal class GateIoLoginQuery : Query<GateIoSocketRequestResponse<GateIoSocketLoginResponse>>
+    {
+        private readonly SocketApiClient _client;
+
+        public GateIoLoginQuery(SocketApiClient client, long id, string channel, string evnt, string key, string sign, long timestamp) 
+            : base(new GateIoSocketRequest<GateIoSocketLoginRequest> { 
+                Channel = channel,
+                Event = evnt,
+                Id = id,
+                Timestamp = timestamp,
+                Payload = new GateIoSocketLoginRequest
+                {
+                    Key = key,
+                    Signature = sign,
+                    Timestamp = timestamp.ToString(),
+                    Id = id.ToString()
+                }
+            }, false, 1)
+        {
+            _client = client;
+
+            MessageRouter = MessageRouter.CreateForQuery<GateIoSocketRequestResponse<GateIoSocketLoginResponse>>(id.ToString(), HandleMessage);
+        }
+
+        public CallResult<GateIoSocketRequestResponse<GateIoSocketLoginResponse>> HandleMessage(
+            SocketConnection connection,
+            DateTime receiveTime,
+            string? originalData,
+            GateIoSocketRequestResponse<GateIoSocketLoginResponse> message)
+        {
+            if (message.Header.Status != 200)
+                return CallResult<GateIoSocketRequestResponse<GateIoSocketLoginResponse>>.Fail(new ServerError(message.Header.Status, _client.GetErrorInfo(message.Header.Status, message.Data.Error!.Message)));
+
+            return CallResult<GateIoSocketRequestResponse<GateIoSocketLoginResponse>>.Ok(message, originalData);
+        }
+    }
+}

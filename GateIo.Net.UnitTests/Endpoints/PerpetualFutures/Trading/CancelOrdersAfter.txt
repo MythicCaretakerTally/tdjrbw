@@ -1,0 +1,7 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+POST
+/api/v4/futures/usdt/countdown_cancel_all
+true
+{
+  "triggerTime": "1660039145000"
+}

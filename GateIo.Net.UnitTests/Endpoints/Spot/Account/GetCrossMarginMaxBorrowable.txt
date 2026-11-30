@@ -1,0 +1,8 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+GET
+/api/v4/margin/cross/borrowable
+true
+{
+  "currency": "ETH",
+  "amount": "10000"
+}

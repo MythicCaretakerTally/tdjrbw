@@ -1,0 +1,16 @@
+// 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+using GateIo.Net.Enums;
+using System.Text.Json.Serialization;
+
+namespace GateIo.Net.Objects.Internal
+{
+    internal class GateIoSpotCancelAllOrderRequest
+    {
+        [JsonPropertyName("currency_pair")]
+        public string Symbol { get; set; } = string.Empty;
+        [JsonPropertyName("side"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string? Side { get; set; }
+        [JsonPropertyName("account_Type"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public SpotAccountType? AccountType { get; set; }
+    }
+}

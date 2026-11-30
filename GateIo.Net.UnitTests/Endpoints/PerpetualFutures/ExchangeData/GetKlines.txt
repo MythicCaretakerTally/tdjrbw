@@ -1,0 +1,15 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+GET
+/api/v4/futures/usdt/candlesticks
+false
+[
+  {
+    "t": 1539852480,
+    "v": 97151,
+    "c": "1.032",
+    "h": "1.032",
+    "l": "1.032",
+    "o": "1.032",
+    "sum": "3580"
+  }
+]

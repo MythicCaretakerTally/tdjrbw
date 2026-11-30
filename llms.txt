@@ -1,0 +1,18 @@
+# GateIo.Net
+
+> A .NET client library for GateIo spot and derivatives REST and WebSocket APIs.
+
+## Library usage
+
+- [GateIo.Net skill](.claude/skills/gateio-net/SKILL.md): Consumer conventions and task-specific guidance.
+- [API surfaces](.claude/skills/gateio-net/references/api-surfaces.md): Client roots, intent-to-method routing, and Shared APIs.
+- [Usage examples](.claude/skills/gateio-net/references/usage.md): Authentication, REST, WebSockets, and dependency injection.
+- [Operational considerations](.claude/skills/gateio-net/references/safety.md): Credentials, order handling, and retry decisions.
+
+## Repository and reference
+
+- [README](README.md): Overview, installation, release notes, and documentation site link.
+- [Repository instructions](AGENTS.md): Development workflow and documentation ownership.
+- [Client interfaces](GateIo.Net/Interfaces/Clients/): Exact endpoint signatures and XML documentation.
+- [Library project](GateIo.Net/GateIo.Net.csproj): Package version, dependencies, and target frameworks.
+- [AI-friendly examples](Examples/ai-friendly/): Complete programs compiled by the documentation test.

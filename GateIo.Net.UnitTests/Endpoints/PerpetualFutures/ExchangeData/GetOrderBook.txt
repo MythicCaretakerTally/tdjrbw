@@ -1,0 +1,29 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+GET
+/api/v4/futures/usdt/order_book
+false
+{
+  "id": 123456,
+  "current_us": 1623898993.123,
+  "update_us": 1623898993.121,
+  "asks": [
+    {
+      "p": "1.52",
+      "s": 100
+    },
+    {
+      "p": "1.53",
+      "s": 40
+    }
+  ],
+  "bids": [
+    {
+      "p": "1.17",
+      "s": 150
+    },
+    {
+      "p": "1.16",
+      "s": 203
+    }
+  ]
+}

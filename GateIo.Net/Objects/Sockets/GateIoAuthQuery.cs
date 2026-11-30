@@ -1,0 +1,34 @@
+// 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+﻿using CryptoExchange.Net.Objects;
+using CryptoExchange.Net.Sockets;
+using CryptoExchange.Net;
+using System;
+using GateIo.Net.Objects.Internal;
+using CryptoExchange.Net.Converters.SystemTextJson;
+using CryptoExchange.Net.Clients;
+using CryptoExchange.Net.Sockets.Default;
+using CryptoExchange.Net.Sockets.Default.Routing;
+
+namespace GateIo.Net.Objects.Sockets
+{
+    internal class GateIoAuthQuery<T> : Query<GateIoSocketResponse<T>>
+    {
+        private readonly SocketApiClient _client;
+
+        public GateIoAuthQuery(SocketApiClient client, string channel, string evnt, string[]? payload) 
+            : base(new GateIoSocketAuthRequest<string[]> { Channel = channel, Event = evnt, Id = ExchangeHelpers.NextId(), Payload = payload, Timestamp = (long)DateTimeConverter.ConvertToSeconds(DateTime.UtcNow) }, false, 1)
+        {
+            _client = client;
+
+            MessageRouter = MessageRouter.CreateForQuery<GateIoSocketResponse<T>>(((GateIoSocketAuthRequest<string[]>)Request).Id.ToString(), HandleMessage);
+        }
+
+        public CallResult<GateIoSocketResponse<T>> HandleMessage(SocketConnection connection, DateTime receiveTime, string? originalData, GateIoSocketResponse<T> message)
+        {
+            if (message.Error != null)
+                return CallResult<GateIoSocketResponse<T>>.Fail(new ServerError(message.Error.Code, _client.GetErrorInfo(message.Error.Code, message.Error.Message)), originalData);
+
+            return CallResult<GateIoSocketResponse<T>>.Ok(message, originalData);
+        }
+    }
+}
